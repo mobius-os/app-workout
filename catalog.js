@@ -157,29 +157,43 @@ export async function syncExerciseCatalog({ token, store, seed, onProgress, sign
   let after = resumableSeed?.nextCursor || null
   let total = resumableSeed?.total || 0
   let complete = false
+  const cursors = new Set([after])
 
   for (let page = 0; page < MAX_PAGES; page += 1) {
     const url = `${API_ROOT}?limit=${PAGE_SIZE}${after ? `&after=${encodeURIComponent(after)}` : ''}`
-    let payload
+    let rows, nextCursor, pageTotal
     try {
-      payload = await requestPage(token, url, signal)
+      const payload = await requestPage(token, url, signal)
+      pageTotal = payload?.meta?.total
+      if (payload?.success === false || !Array.isArray(payload?.data)
+          || payload.data.some(item => !item?.exerciseId)
+          || (!payload.data.length && pageTotal > byId.size)) {
+        throw new Error('Invalid exercise catalogue page')
+      }
+      // A broken continuation is not the last page. Do not advance the
+      // checkpoint until the entire page can be consumed and resumed.
+      const hasNext = payload.meta?.hasNextPage
+      nextCursor = hasNext ? payload.meta.nextCursor : null
+      if (hasNext && (!nextCursor || cursors.has(nextCursor) || !payload.data.length)) {
+        throw new Error('Exercise catalogue pagination did not advance')
+      }
+      rows = payload.data.map(compactExercise)
     } catch (error) {
       if (error.name === 'AbortError' || byId.size === 0) throw error
       const checkpoint = makeCache({ byId, total, nextCursor: after, complete: false, interrupted: true })
       await store?.set(CACHE_PATH, checkpoint)
       return checkpoint
     }
-    const rows = (payload.data || []).map(compactExercise)
     rows.forEach((exercise) => byId.set(exercise.id, exercise))
-    total = payload.meta?.total || total || byId.size
+    total = pageTotal || total || byId.size
     onProgress?.({ exercises: [...byId.values()], loaded: byId.size, total })
 
-    const nextCursor = payload.meta?.nextCursor || null
-    if (!payload.meta?.hasNextPage || !nextCursor || rows.length === 0) {
+    if (!nextCursor) {
       complete = true
       after = null
       break
     }
+    cursors.add(nextCursor)
     after = nextCursor
     if ((page + 1) % CHECKPOINT_EVERY === 0) {
       await store?.set(CACHE_PATH, makeCache({ byId, total, nextCursor: after, complete: false }))

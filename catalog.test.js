@@ -138,3 +138,66 @@ test('aborted ExerciseDB work remains aborted instead of falling through recover
     source: 'exercisedb-v1',
   }, controller.signal), { name: 'AbortError' })
 })
+
+function catalogResponse(t, data) {
+  t.mock.method(globalThis, 'fetch', async () => ({ ok: true, json: async () => data }))
+}
+
+test('a failed response inside HTTP 200 must not cache an empty complete catalogue', async t => {
+  catalogResponse(t, { success: false })
+  const writes = []
+  await assert.rejects(syncExerciseCatalog({ store: { set: async (_, doc) => writes.push(doc) } }))
+  assert.deepEqual(writes, [])
+})
+
+for (const [label, payload] of [
+  ['an empty intermediate page', { data: [], meta: { hasNextPage: true, nextCursor: 'later' } }],
+  ['a false empty end before the reported total', { data: [], meta: { total: 3, hasNextPage: false } }],
+  ['a missing next cursor', { data: [{ exerciseId: 'two' }], meta: { hasNextPage: true } }],
+  ['a repeated cursor', { data: [{ exerciseId: 'two' }], meta: { hasNextPage: true, nextCursor: 'next' } }],
+  ['a missing exercise ID', { data: [{ name: 'unknown' }], meta: { hasNextPage: false } }],
+]) {
+  test(label + ' leaves the last good checkpoint resumable', async t => {
+    catalogResponse(t, payload)
+    const seed = { nextCursor: 'next', total: 3, exercises: [{ id: 'one', name: 'One' }] }
+    const writes = []
+    const result = await syncExerciseCatalog({ seed, store: { set: async (_, doc) => writes.push(doc) } })
+    assert.equal(result.complete, false)
+    assert.equal(result.interrupted, true)
+    assert.equal(result.nextCursor, seed.nextCursor)
+    assert.deepEqual(result.exercises, seed.exercises)
+    assert.deepEqual(writes, [result])
+    assert.equal(globalThis.fetch.mock.callCount(), 1)
+  })
+}
+
+test('a valid final page completes the resumed catalogue', async t => {
+  catalogResponse(t, {
+    data: [{ exerciseId: 'two', name: 'two' }],
+    meta: { hasNextPage: false, total: 2 },
+  })
+  const seed = { nextCursor: 'next', total: 2, exercises: [{ id: 'one', name: 'One' }] }
+  const result = await syncExerciseCatalog({ seed })
+  assert.equal(result.complete, true)
+  assert.equal(result.nextCursor, null)
+  assert.deepEqual(result.exercises.map(item => item.id), ['one', 'two'])
+})
+
+test('sync follows a valid cursor once and commits both pages together', async t => {
+  const calls = []
+  t.mock.method(globalThis, 'fetch', async url => {
+    const target = new URL(new URL(url, 'https://example.invalid').searchParams.get('url'))
+    const after = target.searchParams.get('after')
+    calls.push(after)
+    return { ok: true, json: async () => ({
+      data: [{ exerciseId: after ? 'two' : 'one', name: after ? 'two' : 'one' }],
+      meta: { total: 2, hasNextPage: !after, nextCursor: after ? null : 'a+b' },
+    }) }
+  })
+  const writes = []
+  const result = await syncExerciseCatalog({ store: { set: async (_, doc) => writes.push(doc) } })
+  assert.deepEqual(calls, [null, 'a+b'])
+  assert.deepEqual(writes, [result])
+  assert.equal(result.complete, true)
+  assert.deepEqual(result.exercises.map(item => item.id), ['one', 'two'])
+})
