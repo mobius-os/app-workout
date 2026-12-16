@@ -11,8 +11,8 @@ import {
   EXERCISEDB_CREDIT, fetchExerciseDetail, fetchExerciseMedia,
   loadExerciseThumbnail, readCatalogCache, syncExerciseCatalog,
 } from './catalog.js'
+import { STATE_PATH, saveWorkoutState } from './storage.js'
 
-const STATE_PATH = 'workout_state.json'
 // Set fields save after a short pause in typing rather than on every
 // keystroke; hiding the app, unmounting, and any other save flush the pending one.
 const TYPING_SAVE_DELAY_MS = 500
@@ -267,7 +267,7 @@ export default function App({ appId, token }) {
       stateRef.current = normalized
       setState(normalized)
       if (value && value.schemaVersion !== normalized.schemaVersion) {
-        store?.set(STATE_PATH, normalized).catch((error) => window.mobius?.signal?.('error', { source: 'state-migration', message: error.message }))
+        saveWorkoutState(store, normalized).catch((error) => window.mobius?.signal?.('error', { source: 'state-migration', message: error.message }))
       }
       if (!readySignalled.current) {
         readySignalled.current = true
@@ -346,7 +346,7 @@ export default function App({ appId, token }) {
     setState(next)
     setSaveState('saving')
     pendingSaves.current += 1
-    saveQueue.current = saveQueue.current.catch(() => {}).then(() => store?.set(STATE_PATH, next))
+    saveQueue.current = saveQueue.current.catch(() => {}).then(() => saveWorkoutState(store, next))
     return saveQueue.current.then(() => {
       pendingSaves.current -= 1
       if (pendingSaves.current === 0) setSaveState('idle')
