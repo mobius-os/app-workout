@@ -208,3 +208,23 @@ test('training snapshot compares completed work across rolling seven-day windows
     setDelta: 2,
   })
 })
+
+test('previous sets use the newest completed session even when history is out of order', () => {
+  const block = weight => ({ exerciseId: 'row', sets: [{ weight, reps: 6 }] })
+  const state = normalizeState({ sessions: [
+    { finishedAt: '2026-03-02', exercises: [block(50)] },
+    { finishedAt: '2026-03-01', exercises: [block(30)] },
+  ] })
+  assert.deepEqual(lastSetsFor(state, 'row'), block(50).sets)
+})
+
+test('previous sets combine repeated blocks and exclude skipped and empty sets', () => {
+  const first = { weight: 20, reps: 10 }
+  const last = { weight: 45, reps: 5, completed: true }
+  const state = normalizeState({ sessions: [{ exercises: [
+    { exerciseId: 'row', sets: [first, { weight: 50, reps: 0 }] },
+    { exerciseId: 'curl', sets: [first] },
+    { exerciseId: 'row', sets: [{ ...last, completed: false }, last] },
+  ] }] })
+  assert.deepEqual(lastSetsFor(state, 'row'), [first, last])
+})
