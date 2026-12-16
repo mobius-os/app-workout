@@ -34,6 +34,16 @@ export function lastSetsFor(s,id){
     .filter(item=>item.exerciseId===id)
     .flatMap(item=>(item.sets||[]).filter(isCompletedSet))
 }
+export function previousSetsByBlock(s,active){
+  const offsets=new Map()
+  return(active?.exercises||[]).map(item=>{
+    const id=canonicalExerciseId(item.exerciseId)
+    const start=offsets.get(id)||0
+    const count=(item.sets||[]).length
+    offsets.set(id,start+count)
+    return lastSetsFor(s,id).slice(start,start+count)
+  })
+}
 export function startWorkout(r=null){return{id:crypto.randomUUID(),routineId:r?.id||null,name:r?.name||'Quick workout',startedAt:new Date().toISOString(),restTimer:null,exercises:(r?.exercises||[]).map(x=>({exerciseId:x.exerciseId,restSeconds:x.restSeconds||90,sets:Array.from({length:x.sets||3},(_,i)=>({id:crypto.randomUUID(),weight:'',reps:x.targetReps||'',completed:false}))}))}}
 export function replaceWorkoutExercise(active,index,exerciseId){const source=active.exercises[index];if(!source)return active;const replacement={...source,exerciseId,sets:source.sets.map(()=>({id:crypto.randomUUID(),weight:'',reps:'',completed:false}))};return{...active,restTimer:active.restTimer?.exerciseId===source.exerciseId?null:active.restTimer,exercises:active.exercises.map((item,itemIndex)=>itemIndex===index?replacement:item)}}
 export function moveWorkoutExercise(active,from,to){if(from<0||to<0||from>=active.exercises.length||to>=active.exercises.length||from===to)return active;const exercises=[...active.exercises];const[item]=exercises.splice(from,1);exercises.splice(to,0,item);return{...active,exercises}}

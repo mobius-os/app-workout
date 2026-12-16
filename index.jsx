@@ -3,9 +3,9 @@ import { createPortal } from 'react-dom'
 import { ArrowDown, ArrowUp, Check, ChevronRight, DotsVertical, Pencil, Plus, Trash, X } from '@openai/apps-sdk-ui/components/Icon'
 import { CSS } from './theme.js'
 import {
-  allExercises, duration, exerciseProgress, familiarExerciseIds, findExercise, finishWorkout, lastSetsFor,
-  isPersonalRecord, moveWorkoutExercise, normalizeState, removeWorkoutExercise, replaceWorkoutExercise,
-  sessionLogs, startWorkout, trainingSnapshot, volume,
+  allExercises, duration, exerciseProgress, familiarExerciseIds, findExercise, finishWorkout,
+  isPersonalRecord, moveWorkoutExercise, normalizeState, previousSetsByBlock, removeWorkoutExercise,
+  replaceWorkoutExercise, sessionLogs, startWorkout, trainingSnapshot, volume,
 } from './domain.js'
 import {
   EXERCISEDB_CREDIT, fetchExerciseDetail, fetchExerciseMedia,
@@ -563,6 +563,7 @@ function ActiveWorkout({ active, state, exercises, update, typeInSet, openExerci
   }
   const menuItem = menuIndex === null ? null : active.exercises[menuIndex]
   const menuExercise = menuItem ? findExercise(state, menuItem.exerciseId, exercises) : null
+  const previousByBlock = previousSetsByBlock(state, active)
   return <>
     {restTimer && <aside className={`wk-rest-timer${restTimer.completed ? ' is-complete' : ''}`} aria-label="Rest timer">
       <div><span>{restTimer.completed ? 'Rest complete' : `Rest · ${restTimer.exerciseName}`}</span><strong>{restTimer.completed ? 'Ready' : formatCountdown(Math.max(0, Math.ceil((restTimer.endsAt - clock) / 1000)))}</strong></div>
@@ -572,7 +573,7 @@ function ActiveWorkout({ active, state, exercises, update, typeInSet, openExerci
     {active.exercises.length === 0 && <div className="wk-empty"><div className="wk-empty-title">Add your first exercise</div><p className="wk-empty-text">Build this workout as you go. It stays recoverable until you finish or discard it.</p></div>}
     {active.exercises.map((item, exerciseIndex) => {
       const exercise = findExercise(state, item.exerciseId, exercises)
-      const previous = lastSetsFor(state, exercise.id)
+      const previous = previousByBlock[exerciseIndex]
       return <section className="wk-active-exercise" key={`${exercise.id}-${exerciseIndex}`}>
         <div className="wk-exercise-heading"><button className="wk-exercise-name" onClick={() => openExercise(exercise)}><strong>{exercise.name}</strong><span>Rest {item.restSeconds || 90}s · View exercise</span></button><button className="wk-exercise-menu" aria-label={`Actions for ${exercise.name}`} onClick={() => setMenuIndex(exerciseIndex)}><DotsVertical size={20} /></button></div>
         <SetupNoteField exercise={exercise} value={state.exerciseNotes[exercise.id] || ''} onSave={saveExerciseNote} compact />
