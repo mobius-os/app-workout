@@ -8,7 +8,7 @@
   "license":"MIT",
   "homepage":"https://github.com/mobius-os/app-workout",
   "entry":"index.jsx",
-  "source_files":["domain.js","catalog.js","theme.js","PRODUCT.md","README.md","DESIGN.md",".impeccable/design.json","LICENSE"],
+  "source_files":["domain.js","storage.js","catalog.js","theme.js","PRODUCT.md","README.md","DESIGN.md",".impeccable/design.json","LICENSE"],
   "icon":"icon.png",
   "offline_capable":false,
   "permissions":{"cross_app_access":"none","share_with_apps":"read"},
