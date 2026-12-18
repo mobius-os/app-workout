@@ -27,7 +27,23 @@ export function normalizeState(v){const b=defaultState();if(!v||typeof v!=='obje
 export function allExercises(s,remote=[]){const m=new Map();[...remote,...BUILTIN_EXERCISES,...(s.customExercises||[])].forEach(x=>m.set(x.id,x));return[...m.values()].sort((a,b)=>a.name.localeCompare(b.name))}
 export function findExercise(s,id,remote=[]){const canonicalId=canonicalExerciseId(id);return allExercises(s,remote).find(x=>x.id===canonicalId)||{id:canonicalId,name:'Unknown exercise',bodyPart:'Other',equipment:'Other',target:'—'}}
 export function familiarExerciseIds(s,limit=6){const ids=[],seen=new Set();const add=id=>{if(!id||seen.has(id)||ids.length>=limit)return;seen.add(id);ids.push(id)};for(const session of [...(s.sessions||[])].reverse())for(const exercise of session.exercises||[])add(exercise.exerciseId);for(const exercise of s.activeWorkout?.exercises||[])add(exercise.exerciseId);for(const routine of s.routines||[])for(const exercise of routine.exercises||[])add(exercise.exerciseId);return ids}
-export function lastSetsFor(s,id){for(const session of [...s.sessions].reverse()){const ex=session.exercises?.find(x=>x.exerciseId===id);const sets=(ex?.sets||[]).filter(set=>set.completed!==false);if(sets.length)return sets}return[]}
+export function lastSetsFor(s,id){
+  const latest=workoutAnalytics(s).seriesByExercise.get(id)?.at(-1)
+  if(!latest)return[]
+  return s.sessions[latest.sessionIndex].exercises
+    .filter(item=>item.exerciseId===id)
+    .flatMap(item=>(item.sets||[]).filter(isCompletedSet))
+}
+export function previousSetsByBlock(s,active){
+  const offsets=new Map()
+  return(active?.exercises||[]).map(item=>{
+    const id=canonicalExerciseId(item.exerciseId)
+    const start=offsets.get(id)||0
+    const count=(item.sets||[]).length
+    offsets.set(id,start+count)
+    return lastSetsFor(s,id).slice(start,start+count)
+  })
+}
 export function startWorkout(r=null){return{id:crypto.randomUUID(),routineId:r?.id||null,name:r?.name||'Quick workout',startedAt:new Date().toISOString(),restTimer:null,exercises:(r?.exercises||[]).map(x=>({exerciseId:x.exerciseId,restSeconds:x.restSeconds||90,sets:Array.from({length:x.sets||3},(_,i)=>({id:crypto.randomUUID(),weight:'',reps:x.targetReps||'',completed:false}))}))}}
 export function replaceWorkoutExercise(active,index,exerciseId){const source=active.exercises[index];if(!source)return active;const replacement={...source,exerciseId,sets:source.sets.map(()=>({id:crypto.randomUUID(),weight:'',reps:'',completed:false}))};return{...active,restTimer:active.restTimer?.exerciseId===source.exerciseId?null:active.restTimer,exercises:active.exercises.map((item,itemIndex)=>itemIndex===index?replacement:item)}}
 export function moveWorkoutExercise(active,from,to){if(from<0||to<0||from>=active.exercises.length||to>=active.exercises.length||from===to)return active;const exercises=[...active.exercises];const[item]=exercises.splice(from,1);exercises.splice(to,0,item);return{...active,exercises}}
@@ -39,10 +55,14 @@ export function trainingSnapshot(s,now=Date.now()){const day=86400000,recentStar
 export function estimatedOneRepMax(weight,reps){const value=Number(weight)||0,count=Number(reps)||0;return value>0&&count>0?value*(1+(count/30)):0}
 const analyticsCache=new WeakMap()
 
+function isCompletedSet(set){
+  return set.completed!==false&&Number(set.reps)>0
+}
+
 function completedSetEntries(item,exerciseIndex){
   return(item.sets||[])
     .map((set,setIndex)=>({...set,setIndex,exerciseIndex}))
-    .filter(set=>set.completed!==false&&Number(set.reps)>0)
+    .filter(isCompletedSet)
 }
 
 function strongestSet(sets){

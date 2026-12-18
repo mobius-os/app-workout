@@ -3,7 +3,7 @@ import test from 'node:test'
 
 import {
   allExercises, defaultState, exerciseProgress, familiarExerciseIds, finishWorkout, isPersonalRecord, lastSetsFor,
-  moveWorkoutExercise, normalizeState, removeWorkoutExercise, replaceWorkoutExercise, sessionLog, sessionLogs, startWorkout, trainingSnapshot,
+  moveWorkoutExercise, normalizeState, previousSetsByBlock, removeWorkoutExercise, replaceWorkoutExercise, sessionLog, sessionLogs, startWorkout, trainingSnapshot,
 } from './domain.js'
 
 test('normalization preserves owner records while advancing the schema', () => {
@@ -207,4 +207,49 @@ test('training snapshot compares completed work across rolling seven-day windows
     trainingVolume: 700,
     setDelta: 2,
   })
+})
+
+test('previous sets use the newest completed session even when history is out of order', () => {
+  const block = weight => ({ exerciseId: 'row', sets: [{ weight, reps: 6 }] })
+  const state = normalizeState({ sessions: [
+    { finishedAt: '2026-03-02', exercises: [block(50)] },
+    { finishedAt: '2026-03-01', exercises: [block(30)] },
+  ] })
+  assert.deepEqual(lastSetsFor(state, 'row'), block(50).sets)
+})
+
+test('previous sets combine repeated blocks and exclude skipped and empty sets', () => {
+  const first = { weight: 20, reps: 10 }
+  const last = { weight: 45, reps: 5, completed: true }
+  const state = normalizeState({ sessions: [{ exercises: [
+    { exerciseId: 'row', sets: [first, { weight: 50, reps: 0 }] },
+    { exerciseId: 'curl', sets: [first] },
+    { exerciseId: 'row', sets: [{ ...last, completed: false }, last] },
+  ] }] })
+  assert.deepEqual(lastSetsFor(state, 'row'), [first, last])
+})
+
+test('repeated workout blocks continue the previous sets where the earlier block stopped', () => {
+  const sets = (...values) => values.map(([weight, reps]) => ({ weight, reps }))
+  const state = normalizeState({ sessions: [{ exercises: [
+    { exerciseId: 'row', sets: sets([20, 10]) },
+    { exerciseId: 'row', sets: sets([45, 5], [50, 4]) },
+  ] }] })
+  const empty = count => Array.from({ length: count }, () => ({ weight: '', reps: '', completed: false }))
+
+  const split = { exercises: [
+    { exerciseId: 'row', sets: empty(1) },
+    { exerciseId: 'curl', sets: empty(1) },
+    { exerciseId: 'row', sets: empty(2) },
+  ] }
+  assert.deepEqual(previousSetsByBlock(state, split), [sets([20, 10]), [], sets([45, 5], [50, 4])])
+
+  const single = { exercises: [{ exerciseId: 'row', sets: empty(4) }] }
+  assert.deepEqual(previousSetsByBlock(state, single), [sets([20, 10], [45, 5], [50, 4])])
+
+  const shifted = { exercises: [
+    { exerciseId: 'row', sets: empty(2) },
+    { exerciseId: 'row', sets: empty(2) },
+  ] }
+  assert.deepEqual(previousSetsByBlock(state, shifted)[1], sets([50, 4]))
 })
