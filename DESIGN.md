@@ -147,7 +147,7 @@ The core journey is deliberately progressive: start a routine, reuse a saved set
 - History leads with a ruled rolling seven-day ledger for workouts, completed sets, volume, and comparison with the preceding seven days.
 - Library and picker rows share one continuously extending 52px still-thumbnail treatment; only the selected adaptive sheet requests and renders a GIF.
 - Read-only detail rises above context in a handle-led sheet: floating on larger screens, bottom-anchored and swipe-dismissible on phones.
-- Equal-width “All equipment” and “All muscles” controls filter discovery without decorative arrows.
+- Compact “All equipment” and “All muscles” controls filter discovery without decorative arrows.
 - Completing a valid set starts a sticky, persisted rest timer that can recover, complete, skip, or dismiss without entering finished history.
 
 ## Colors
@@ -155,7 +155,7 @@ The core journey is deliberately progressive: start a routine, reuse a saved set
 The palette has no app-owned brand hex. Every interactive and structural role inherits from Möbius so accent, contrast, surfaces, completion, and danger remain correct across themes.
 
 ### Primary
-- **Möbius Accent** (`var(--accent)`): Focus rings, the progress chart line, personal-record marks, text selection and the caret. Buttons, tabs and cards stay neutral: primary actions use `--btn-fill`, New workout uses the inverted `--strong-fill`, and selection uses `--sel-fill`.
+- **Möbius Accent** (`var(--accent)`): Focus rings, the progress chart line, personal-record marks, text selection and the caret. Buttons, tabs and cards stay neutral: primary actions, New workout included, use `--btn-fill`, and selection uses `--sel-fill`.
 - **Accent Foreground** (`var(--accent-fg)`): Text or checks placed on accent, completion, and danger fills.
 
 ### Secondary
@@ -199,7 +199,7 @@ The palette has no app-owned brand hex. Every interactive and structural role in
 
 ## Layout
 
-The root is a full-height flex column with one combined logo-and-tabs rail above an independently scrolling content region. Root content uses `20px` gutters and safe-area-aware bottom padding. The rail is at least `58px` high, uses a compact app icon, and lines the three tabs up beside it at their natural width, with labels `24px` apart (`20px` on phones). There is no duplicated app-title row. Tabs disappear while a workout is active and their space becomes the workout title, duration, set count, and actions. The separator stops at the centered content rail rather than cutting across wide canvases.
+The root is a full-height flex column with one combined logo-and-tabs rail above an independently scrolling content region. Root content uses `20px` gutters and safe-area-aware bottom padding. The rail is at least `58px` high, uses a compact app icon, and lines the three tabs up beside it at their natural width, with labels `22px` apart. There is no duplicated app-title row. Tabs disappear while a workout is active and their space becomes the workout title, duration, set count, and actions. The separator stops at the centered content rail rather than cutting across wide canvases.
 
 At `760px` and wider, the header background can span the canvas while its separator stops with the centered `760px` inner rail that aligns the logo and actions; tabs and scrolling content sit in a centered `720px` reading column. At `560px` and narrower, gutters remain `16px`; quick actions, routines, filters, catalogue recovery, detail facts, and history rows stack; set and routine-builder columns tighten without changing information order. Header actions remain visible with reduced inline padding.
 
@@ -298,7 +298,7 @@ Workout is the sole writer of its versioned record. There is no export dashboard
 - **Do** keep rolling seven-day metrics ruled, tabular, and deterministic against one explicit time boundary.
 - **Do** extend library and picker results automatically as the user scrolls, while keeping each render batch bounded.
 - **Do** show one progressively cached still frame in library and picker rows, use the target label when official media is missing, then fetch animation only for the selected detail.
-- **Do** keep the two discovery filters equal-width, arrow-free, and available in both the library and picker.
+- **Do** keep the two discovery filters compact, as wide as their labels, arrow-free, and available in both the library and picker.
 - **Do** keep reusable setup notes and tap-to-copy previous values directly in the logging path.
 - **Do** persist the automatic rest timer with the active draft, and remove it before writing finished history.
 - **Do** keep previous performance beside current set inputs and preserve all five ledger columns at phone widths.

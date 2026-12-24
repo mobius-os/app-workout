@@ -23,7 +23,7 @@ export const CSS = `
 .wk-subtitle { display:block; margin-top:2px; font-size:12px; font-weight:500; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
 .wk-header-right { display:flex; align-items:center; gap:8px; flex:0 0 auto; }
 .wk-editor-header-inner { display:grid; grid-template-columns:1fr minmax(0,auto) 1fr; }
-.wk-editor-cancel { justify-self:start; margin-left:-10px; }
+.wk-editor-cancel { justify-self:start; }
 .wk-editor-save { justify-self:end; }
 .wk-editor-header-copy { min-width:0; text-align:center; }
 /* /mobius-ui:Header */
