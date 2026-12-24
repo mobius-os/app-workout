@@ -154,14 +154,14 @@ export const CSS = `
 .wk-row-chevron { color:var(--muted); }
 .wk-search { margin-bottom:10px; }
 .wk-filter-row { display:flex; flex-wrap:wrap; gap:8px; }
-/* Filter pickers: 36px, as wide as their label, with a 44px touch band on coarse pointers. */
-.wk-filter-btn { position:relative; display:flex; align-items:center; justify-content:center; gap:7px; min-width:0; max-width:100%; min-height:36px; padding:0 12px; border:1px solid transparent; border-radius:9px; background:var(--surface-2, var(--surface)); color:var(--text); font-family:var(--font); font-size:14px; font-weight:650; white-space:nowrap; cursor:pointer; transition:background .14s ease,border-color .14s ease,transform .1s ease; }
+/* Filter bubbles: 36px, as wide as their label, with a 44px touch band on coarse pointers. A chosen filter is filled. */
+.wk-filter-btn { position:relative; display:flex; align-items:center; justify-content:center; gap:7px; min-width:0; max-width:100%; min-height:36px; padding:0 14px; border:1px solid var(--border); border-radius:999px; background:none; color:var(--muted); font-family:var(--font); font-size:14px; font-weight:600; white-space:nowrap; cursor:pointer; transition:background .14s ease,border-color .14s ease,transform .1s ease; }
 .wk-filter-btn span { min-width:0; overflow:hidden; text-overflow:ellipsis; }
 .wk-filter-btn svg { flex:0 0 auto; }
 @media (any-pointer: coarse) { .wk-filter-btn::after { content:''; position:absolute; inset:-5px 0; } }
-@media (hover: hover) { .wk-filter-btn:hover { border-color:var(--border); } }
+@media (hover: hover) { .wk-filter-btn:hover { color:var(--text); } }
 .wk-filter-btn:active { transform:scale(.98); }
-.wk-filter-btn.is-filtered { border-color:transparent; background:var(--sel-fill, var(--surface-2)); color:var(--text); font-weight:750; }
+.wk-filter-btn.is-filtered { border-color:var(--text); background:var(--text); color:var(--bg); }
 .wk-library-summary { display:flex; justify-content:space-between; gap:12px; padding:10px 2px 8px; }
 .wk-discovery-section { margin-top:18px; }
 .wk-discovery-section + .wk-discovery-section { margin-top:24px; }
