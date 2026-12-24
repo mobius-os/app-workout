@@ -15,5 +15,28 @@
   "runtime":{"imports":["react","react-dom","@openai/apps-sdk-ui/components/Icon"],"esm_deps":[]},
   "offline":{"reads":true,"writes":"queued","execution":"partial"},
   "storage_seeds":{},
-  "embeds_agent":false
+  "embeds_agent":false,
+  "store": {
+    "category": "health",
+    "tagline": "Plan routines, log sets, and track strength.",
+    "description": "Plan routines, log every set, explore exercises, and follow your progress.",
+    "keywords": [
+      "workout",
+      "gym",
+      "sets",
+      "exercises",
+      "exercise library",
+      "routines",
+      "progress",
+      "training",
+      "personal records"
+    ],
+    "screenshots": [
+      {
+        "src": "static/store/workout-screen.webp",
+        "alt": "Workout app during an example upper body session with two sets done and a rest timer",
+        "label": "Log each set and rest with a timer."
+      }
+    ]
+  }
 }
