@@ -21,15 +21,15 @@ typography:
     fontWeight: 700
   overline:
     fontFamily: "var(--font)"
-    fontSize: "9px"
+    fontSize: "12px"
     fontWeight: 700
   compact-label:
     fontFamily: "var(--font)"
-    fontSize: "10px"
+    fontSize: "12px"
     fontWeight: 600
   caption:
     fontFamily: "var(--font)"
-    fontSize: "11px"
+    fontSize: "12px"
     fontWeight: 600
   supporting:
     fontFamily: "var(--font)"
@@ -93,13 +93,13 @@ components:
   app-icon:
     size: "36px"
   button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.accent-foreground}"
+    backgroundColor: "var(--btn-fill, var(--surface-2))"
+    textColor: "{colors.text}"
     rounded: "{rounded.control}"
     padding: "10px 16px"
     height: "44px"
   button-secondary:
-    backgroundColor: "{colors.surface-secondary}"
+    backgroundColor: "transparent"
     textColor: "{colors.text}"
     rounded: "{rounded.control}"
     padding: "10px 16px"
@@ -111,12 +111,12 @@ components:
     padding: "11px 12px"
     height: "44px"
   tab-active:
-    backgroundColor: "transparent"
+    backgroundColor: "var(--sel-fill, var(--surface-2))"
     textColor: "{colors.text}"
-    rounded: "{rounded.flat}"
-    height: "48px"
+    rounded: "{rounded.control}"
+    height: "44px"
   rest-timer:
-    backgroundColor: "color-mix(in srgb, var(--accent) 14%, var(--surface))"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
     rounded: "{rounded.card}"
     padding: "10px 10px 10px 14px"
@@ -127,7 +127,7 @@ components:
     size: "44px"
   exercise-thumbnail:
     backgroundColor: "{colors.surface-secondary}"
-    textColor: "{colors.accent}"
+    textColor: "{colors.text}"
     rounded: "{rounded.control}"
     size: "52px"
 ---
@@ -144,7 +144,7 @@ The core journey is deliberately progressive: start a routine, reuse a saved set
 
 **Key Characteristics:**
 - A compact app icon anchors the single root navigation rail and remains present beside an active workout.
-- Three flat 48px tabs use a two-pixel accent underline instead of a pill or lifted selection.
+- Three flat tabs mark the current one with a quiet selection fill and a bold label, never an accent underline.
 - History leads with a ruled rolling seven-day ledger for workouts, completed sets, volume, and comparison with the preceding seven days.
 - Library and picker rows share one continuously extending 52px still-thumbnail treatment; only the selected adaptive sheet requests and renders a GIF.
 - Read-only detail rises above context in a handle-led sheet: floating on larger screens, bottom-anchored and swipe-dismissible on phones.
@@ -156,7 +156,7 @@ The core journey is deliberately progressive: start a routine, reuse a saved set
 The palette has no app-owned brand hex. Every interactive and structural role inherits from Möbius so accent, contrast, surfaces, completion, and danger remain correct across themes.
 
 ### Primary
-- **Möbius Accent** (`var(--accent)`): Primary actions, the active-tab underline, exercise links and marks, focus rings, and the running rest-timer tint.
+- **Möbius Accent** (`var(--accent)`): Focus rings, the progress chart line, personal-record marks, text selection and the caret. Buttons, tabs and cards stay neutral: primary actions use `--btn-fill`, New workout uses the inverted `--strong-fill`, and selection uses `--sel-fill`.
 - **Accent Foreground** (`var(--accent-fg)`): Text or checks placed on accent, completion, and danger fills.
 
 ### Secondary
@@ -174,7 +174,7 @@ The palette has no app-owned brand hex. Every interactive and structural role in
 ### Named Rules
 **The Token-Only Rule.** Do not introduce app-owned light/dark palettes. Use the shell roles exactly, including `surface-2`’s fallback to `surface`.
 
-**The State-Color Rule.** Accent means action or current progress, green means valid completion, and danger means destructive intent. Color is never decoration.
+**The State-Color Rule.** Accent means focus, progress or a record, green means valid completion, and danger means destructive intent. Color is never decoration.
 
 ## Typography
 
@@ -192,7 +192,7 @@ The palette has no app-owned brand hex. Every interactive and structural role in
 - **Metric** (750, `20px`, `-0.02em`): Rolling seven-day totals and the rest countdown.
 - **Body** (400, `14px`, `1.5–1.6`): Instructions, sheet copy, and empty-state explanation.
 - **Control** (600–650, `13–14px`): Buttons, flat tabs, exercise names, and row actions.
-- **Label** (500–600, `10–12px`): Subtitles, metadata, analytics captions, facts, summaries, and set headings. Set headings are uppercase with `0.035em` tracking.
+- **Label** (500–600, `12px`): Subtitles, metadata, analytics captions, facts, summaries, and set headings. Set headings are uppercase with `0.035em` tracking.
 - **Numbers:** Previous values, active-workout counts, countdowns, seven-day statistics, and set inputs use tabular numerals.
 
 ### Named Rules

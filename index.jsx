@@ -508,7 +508,7 @@ export default function App({ appId, token }) {
 function WorkoutHome({ state, exercises, start, createRoutine, editRoutine }) {
   return <>
     <div className="wk-quick-start">
-      <button className="wk-btn wk-btn-primary wk-btn-block wk-new-workout" onClick={() => start(null)}><Plus size={18} />New workout</button>
+      <button className="wk-btn wk-btn-strong wk-btn-block wk-new-workout" onClick={() => start(null)}><Plus size={18} />New workout</button>
     </div>
     <section className="wk-section">
       <div className="wk-section-heading wk-routines-heading">
