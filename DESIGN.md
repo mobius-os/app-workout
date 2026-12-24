@@ -21,15 +21,15 @@ typography:
     fontWeight: 700
   overline:
     fontFamily: "var(--font)"
-    fontSize: "9px"
+    fontSize: "12px"
     fontWeight: 700
   compact-label:
     fontFamily: "var(--font)"
-    fontSize: "10px"
+    fontSize: "12px"
     fontWeight: 600
   caption:
     fontFamily: "var(--font)"
-    fontSize: "11px"
+    fontSize: "12px"
     fontWeight: 600
   supporting:
     fontFamily: "var(--font)"
@@ -93,30 +93,29 @@ components:
   app-icon:
     size: "36px"
   button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.accent-foreground}"
-    rounded: "{rounded.control}"
-    padding: "10px 16px"
-    height: "44px"
-  button-secondary:
-    backgroundColor: "{colors.surface-secondary}"
+    backgroundColor: "var(--btn-fill, var(--surface-2))"
     textColor: "{colors.text}"
-    rounded: "{rounded.control}"
-    padding: "10px 16px"
-    height: "44px"
+    rounded: "9px"
+    padding: "0 16px"
+    height: "36px"
+  button-secondary:
+    backgroundColor: "transparent"
+    textColor: "{colors.text}"
+    rounded: "9px"
+    padding: "0 16px"
+    height: "36px"
   input:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
     rounded: "{rounded.input}"
-    padding: "11px 12px"
-    height: "44px"
+    padding: "7px 12px"
+    height: "40px"
   tab-active:
     backgroundColor: "transparent"
     textColor: "{colors.text}"
-    rounded: "{rounded.flat}"
-    height: "48px"
+    height: "58px"
   rest-timer:
-    backgroundColor: "color-mix(in srgb, var(--accent) 14%, var(--surface))"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
     rounded: "{rounded.card}"
     padding: "10px 10px 10px 14px"
@@ -127,7 +126,7 @@ components:
     size: "44px"
   exercise-thumbnail:
     backgroundColor: "{colors.surface-secondary}"
-    textColor: "{colors.accent}"
+    textColor: "{colors.text}"
     rounded: "{rounded.control}"
     size: "52px"
 ---
@@ -144,11 +143,11 @@ The core journey is deliberately progressive: start a routine, reuse a saved set
 
 **Key Characteristics:**
 - A compact app icon anchors the single root navigation rail and remains present beside an active workout.
-- Three flat 48px tabs use a two-pixel accent underline instead of a pill or lifted selection.
+- Three plain text tabs mark the current one with full text colour and a two-pixel underline in the same colour, never a fill or an accent underline.
 - History leads with a ruled rolling seven-day ledger for workouts, completed sets, volume, and comparison with the preceding seven days.
 - Library and picker rows share one continuously extending 52px still-thumbnail treatment; only the selected adaptive sheet requests and renders a GIF.
 - Read-only detail rises above context in a handle-led sheet: floating on larger screens, bottom-anchored and swipe-dismissible on phones.
-- Equal-width “All equipment” and “All muscles” controls filter discovery without decorative arrows.
+- Compact “All equipment” and “All muscles” controls filter discovery without decorative arrows.
 - Completing a valid set starts a sticky, persisted rest timer that can recover, complete, skip, or dismiss without entering finished history.
 
 ## Colors
@@ -156,7 +155,7 @@ The core journey is deliberately progressive: start a routine, reuse a saved set
 The palette has no app-owned brand hex. Every interactive and structural role inherits from Möbius so accent, contrast, surfaces, completion, and danger remain correct across themes.
 
 ### Primary
-- **Möbius Accent** (`var(--accent)`): Primary actions, the active-tab underline, exercise links and marks, focus rings, and the running rest-timer tint.
+- **Möbius Accent** (`var(--accent)`): Focus rings, the progress chart line, personal-record marks, text selection and the caret. Buttons, tabs and cards stay neutral: primary actions, New workout included, use `--btn-fill`, and selection uses `--sel-fill`.
 - **Accent Foreground** (`var(--accent-fg)`): Text or checks placed on accent, completion, and danger fills.
 
 ### Secondary
@@ -174,7 +173,7 @@ The palette has no app-owned brand hex. Every interactive and structural role in
 ### Named Rules
 **The Token-Only Rule.** Do not introduce app-owned light/dark palettes. Use the shell roles exactly, including `surface-2`’s fallback to `surface`.
 
-**The State-Color Rule.** Accent means action or current progress, green means valid completion, and danger means destructive intent. Color is never decoration.
+**The State-Color Rule.** Accent means focus, progress or a record, green means valid completion, and danger means destructive intent. Color is never decoration.
 
 ## Typography
 
@@ -192,7 +191,7 @@ The palette has no app-owned brand hex. Every interactive and structural role in
 - **Metric** (750, `20px`, `-0.02em`): Rolling seven-day totals and the rest countdown.
 - **Body** (400, `14px`, `1.5–1.6`): Instructions, sheet copy, and empty-state explanation.
 - **Control** (600–650, `13–14px`): Buttons, flat tabs, exercise names, and row actions.
-- **Label** (500–600, `10–12px`): Subtitles, metadata, analytics captions, facts, summaries, and set headings. Set headings are uppercase with `0.035em` tracking.
+- **Label** (500–600, `12px`): Subtitles, metadata, analytics captions, facts, summaries, and set headings. Set headings are uppercase with `0.035em` tracking.
 - **Numbers:** Previous values, active-workout counts, countdowns, seven-day statistics, and set inputs use tabular numerals.
 
 ### Named Rules
@@ -200,7 +199,7 @@ The palette has no app-owned brand hex. Every interactive and structural role in
 
 ## Layout
 
-The root is a full-height flex column with one combined logo-and-tabs rail above an independently scrolling content region. Root content uses `20px` gutters and safe-area-aware bottom padding. The rail is at least `58px` high, uses a compact app icon, and gives the three tabs the remaining width with `18px` between equal items. There is no duplicated app-title row. Tabs disappear while a workout is active and their space becomes the workout title, duration, set count, and actions. The separator stops at the centered content rail rather than cutting across wide canvases.
+The root is a full-height flex column with one combined logo-and-tabs rail above an independently scrolling content region. Root content uses `20px` gutters and safe-area-aware bottom padding. The rail is at least `58px` high, uses a compact app icon, and lines the three tabs up beside it at their natural width, with labels `22px` apart. There is no duplicated app-title row. Tabs disappear while a workout is active and their space becomes the workout title, duration, set count, and actions. The separator stops at the centered content rail rather than cutting across wide canvases.
 
 At `760px` and wider, the header background can span the canvas while its separator stops with the centered `760px` inner rail that aligns the logo and actions; tabs and scrolling content sit in a centered `720px` reading column. At `560px` and narrower, gutters remain `16px`; quick actions, routines, filters, catalogue recovery, detail facts, and history rows stack; set and routine-builder columns tighten without changing information order. Header actions remain visible with reduced inline padding.
 
@@ -225,22 +224,22 @@ The form language is compact and gently rounded without turning navigation into 
 ## Components
 
 ### Unified App Rail
-- **Identity:** The real Workout icon is fetched through the app icon route at 64px source size and displayed compactly. If it cannot load, a bordered accent-tinted “W” fallback appears.
+- **Identity:** The real Workout icon is fetched through the app icon route at 64px source size and displayed compactly. If it cannot load, a borderless neutral “W” tile appears.
 - **Shape:** One square-edged logo-and-tabs rail with safe-area padding; on wide screens its one-pixel separator ends with the centered inner rail.
 - **Root Content:** The icon sits directly beside Workout, History, and Exercises. The visually hidden Workout heading preserves the page name without duplicating it on screen.
 - **Active Content:** The same rail shows the workout name plus tabular duration and completed-set count, followed by Discard and Finish.
 - **Secondary Content:** The focused routine editor uses Cancel and Save; read-only sheets rely on the visible dismissal handle, backdrop, Escape, or a downward swipe rather than an X or Back control.
 
 ### Flat Underline Navigation
-- **Shape:** A transparent `48px` rail with a single bottom border, square tab items, and no inset track or shadow.
-- **State:** Muted at rest; hover promotes text; the active tab uses text color plus an inset two-pixel accent underline.
-- **Behavior:** Three equal tabs—Workout, History, Exercises—disappear while a workout is active.
+- **Shape:** Text labels filling the `58px` rail's height above its single bottom border, with no fill, inset track, or shadow.
+- **State:** Muted at rest; hover promotes text; the active tab uses text color plus a two-pixel underline in the same color, sitting on the rail's border. Weight stays constant so switching moves nothing.
+- **Behavior:** Three tabs—Workout, History, Exercises—disappear while a workout is active.
 
 ### Buttons and Inputs
-- **Buttons:** `44px` minimum height, `10px` radius, and `10px 16px` padding. Primary actions use accent fill; secondary actions retain a visible border and secondary surface; danger appears only in destructive confirmation. Flat interactive styling is reserved for tabs, ledger values, list rows, and the swipe handle rather than standalone actions.
-- **Home Hierarchy:** New workout is the sole full-width primary action. New routine sits with the Routines heading as a compact secondary action. Each saved routine keeps Start primary while Edit is a visible, pencil-labelled secondary button.
-- **States:** Active compresses to `scale(.97)` over `100ms`; disabled is 50% opacity and never transforms. Focus-visible uses a two-pixel accent outline with a two-pixel offset.
-- **Inputs:** `44px` minimum height, `8px` radius, one-pixel border, surface background, and `16px` text to avoid mobile zoom. Numeric set inputs shrink to `40px`, center their text, and use tabular numerals.
+- **Buttons:** Möbius's card action size: `36px` tall, `9px` radius, `0 16px` padding, natural width, never full width, with a 44px touch band on coarse pointers. Primary actions, New workout included, use the neutral `--btn-fill` with a faint edge; secondary actions, Add set and Add exercise are outlined; icon-only buttons show at most a 36px box; danger appears only in destructive confirmation. Flat interactive styling is reserved for tabs, ledger values, list rows, and the swipe handle rather than standalone actions.
+- **Home Hierarchy:** New workout is the leading primary action at its natural width. New routine sits with the Routines heading as a compact secondary action. Each saved routine keeps Start primary while Edit is a visible, pencil-labelled secondary button.
+- **States:** Active compresses to `scale(.97)` over `100ms`; disabled is 50% opacity and never transforms. Focus-visible uses a two-pixel accent outline with a two-pixel offset; on tabs it sits four pixels inside, clear of the label.
+- **Inputs:** `40px` minimum height (routine Sets/Reps fields `36px`), `8px` radius, one-pixel border, surface background, and `16px` text to avoid mobile zoom. Numeric set inputs shrink to `40px`, center their text, and use tabular numerals.
 
 ### Rolling Seven-Day Analytics Ledger
 - **Structure:** Three equal ruled cells show workouts, completed sets, and rounded training volume for the latest rolling seven-day window.
@@ -250,7 +249,7 @@ The form language is compact and gently rounded without turning navigation into 
 
 ### Exercise Library, Filters, and Lazy Preview
 - **Shared Rows:** Library and picker results use the same ruled row with a 52px still thumbnail, name, target, equipment, and chevron. The picker’s accessible name announces “Preview”; choosing a row opens detail and never adds immediately.
-- **Filters:** Two equal-width, arrow-free buttons open accessible equipment and muscle sheets. Selected labels replace “All equipment” or “All muscles” without changing layout.
+- **Filters:** Two arrow-free 36px pickers, as wide as their labels, open accessible equipment and muscle sheets. Selected labels replace “All equipment” or “All muscles”.
 - **Continuous Discovery:** Both surfaces begin with 60 results and append another bounded batch as the scroll boundary approaches. Search or filter changes reset the visible window; there is no manual pagination button or fixed picker cap.
 - **Progressive Thumbnails:** An intersection observer requests a thumbnail only near the viewport. The app decodes the first visible GIF frame into a small still, limits concurrent work, deduplicates requests, and stores the result per exercise.
 - **Fallback:** Missing official media uses a neutral target-muscle abbreviation such as `LAT` or `ABS`, and a seven-day negative cache prevents a broken ExerciseDB URL from being retried on every mount. A thumbnail failure never hides the exercise or blocks selection.
@@ -295,11 +294,11 @@ Workout is the sole writer of its versioned record. There is no export dashboard
 
 ### Do:
 - **Do** show the app icon in the root and active-workout header, with the established letter fallback if loading fails.
-- **Do** keep the three root tabs flat and use only the two-pixel accent underline for active state.
+- **Do** keep the three root tabs flat and use only the two-pixel text-colored underline for active state.
 - **Do** keep rolling seven-day metrics ruled, tabular, and deterministic against one explicit time boundary.
 - **Do** extend library and picker results automatically as the user scrolls, while keeping each render batch bounded.
 - **Do** show one progressively cached still frame in library and picker rows, use the target label when official media is missing, then fetch animation only for the selected detail.
-- **Do** keep the two discovery filters equal-width, arrow-free, and available in both the library and picker.
+- **Do** keep the two discovery filters compact, as wide as their labels, arrow-free, and available in both the library and picker.
 - **Do** keep reusable setup notes and tap-to-copy previous values directly in the logging path.
 - **Do** persist the automatic rest timer with the active draft, and remove it before writing finished history.
 - **Do** keep previous performance beside current set inputs and preserve all five ledger columns at phone widths.

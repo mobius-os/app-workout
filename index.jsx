@@ -459,9 +459,9 @@ export default function App({ appId, token }) {
           <WorkoutIcon appId={appId} />
           {!active ? <>
             <h1 className="wk-sr-only">Workout</h1>
-            <nav className="wk-seg" role="tablist" aria-label="Workout sections">
+            <nav className="wk-tabs" role="tablist" aria-label="Workout sections">
               {[['workout', 'Workout'], ['history', 'History'], ['exercises', 'Exercises']].map(([id, label]) => (
-                <button key={id} role="tab" aria-selected={tab === id} className={`wk-seg-btn${tab === id ? ' is-active' : ''}`} onClick={() => setTab(id)}>{label}</button>
+                <button key={id} role="tab" aria-selected={tab === id} className={`wk-tab${tab === id ? ' is-active' : ''}`} onClick={() => setTab(id)}>{label}</button>
               ))}
             </nav>
           </> : <>
@@ -508,7 +508,7 @@ export default function App({ appId, token }) {
 function WorkoutHome({ state, exercises, start, createRoutine, editRoutine }) {
   return <>
     <div className="wk-quick-start">
-      <button className="wk-btn wk-btn-primary wk-btn-block wk-new-workout" onClick={() => start(null)}><Plus size={18} />New workout</button>
+      <button className="wk-btn wk-btn-primary wk-new-workout" onClick={() => start(null)}><Plus size={18} />New workout</button>
     </div>
     <section className="wk-section">
       <div className="wk-section-heading wk-routines-heading">
@@ -595,7 +595,7 @@ function ActiveWorkout({ active, state, exercises, update, typeInSet, openExerci
     })}
     {picker
       ? <ExercisePicker state={state} exercises={exercises} contextExercise={picker.contextExercise} query={query} setQuery={setQuery} preview={(exercise) => openExercise(exercise, picker.mode === 'replace' ? (next) => replaceExercise(next, picker.index) : addExercise, picker.mode === 'replace' ? 'Replace' : 'Add')} cancel={() => { setPicker(null); setQuery('') }} store={store} token={token} />
-      : <button className="wk-btn wk-btn-secondary wk-btn-block" onClick={() => setPicker({ mode: 'add' })}><Plus size={17} />Add exercise</button>}
+      : <button className="wk-btn wk-btn-secondary" onClick={() => setPicker({ mode: 'add' })}><Plus size={17} />Add exercise</button>}
     {menuExercise && <ExerciseActions exercise={menuExercise} item={menuItem} index={menuIndex} count={active.exercises.length} close={() => setMenuIndex(null)} move={(to) => {
       update((current) => moveWorkoutExercise(current, menuIndex, to))
       setMenuIndex(null)
@@ -858,7 +858,7 @@ function RoutineBuilder({ state, value, setValue, exercises, openExercise, close
         const exercise = findExercise(state, item.exerciseId, exercises)
         return <div className="wk-builder-item" key={`${item.exerciseId}-${index}`}><div className="wk-builder-name"><strong>{exercise?.name}</strong><span>{exercise?.target} · {exercise?.equipment}</span></div><label><span>Sets</span><input className="wk-input" inputMode="numeric" aria-label={`Sets for ${exercise?.name}`} value={item.sets} onChange={(event) => updateRoutineExercise(setValue, index, 'sets', event.target.value)} /></label><label><span>Reps</span><input className="wk-input" inputMode="numeric" aria-label={`Reps for ${exercise?.name}`} value={item.targetReps} onChange={(event) => updateRoutineExercise(setValue, index, 'targetReps', event.target.value)} /></label><button className="wk-btn wk-btn-icon" aria-label={`Remove ${exercise?.name}`} onClick={() => setValue((current) => ({ ...current, exercises: current.exercises.filter((_, candidateIndex) => candidateIndex !== index) }))}><Trash size={17} /></button></div>
       })}</div>
-      {picking ? <ExercisePicker state={state} exercises={exercises} query={query} setQuery={setQuery} preview={(exercise) => openExercise(exercise, choose)} cancel={() => setPicking(false)} store={store} token={token} /> : <button className="wk-btn wk-btn-secondary wk-btn-block" onClick={() => setPicking(true)}><Plus size={17} />Add exercise</button>}
+      {picking ? <ExercisePicker state={state} exercises={exercises} query={query} setQuery={setQuery} preview={(exercise) => openExercise(exercise, choose)} cancel={() => setPicking(false)} store={store} token={token} /> : <button className="wk-btn wk-btn-secondary" onClick={() => setPicking(true)}><Plus size={17} />Add exercise</button>}
     </div>
   </div>
 }
