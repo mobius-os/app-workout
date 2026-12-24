@@ -199,7 +199,7 @@ The palette has no app-owned brand hex. Every interactive and structural role in
 
 ## Layout
 
-The root is a full-height flex column with one combined logo-and-tabs rail above an independently scrolling content region. Root content uses `20px` gutters and safe-area-aware bottom padding. The rail is at least `58px` high, uses a compact app icon, and lines the three tabs up beside it at their natural width, `24px` apart (`20px` on phones). There is no duplicated app-title row. Tabs disappear while a workout is active and their space becomes the workout title, duration, set count, and actions. The separator stops at the centered content rail rather than cutting across wide canvases.
+The root is a full-height flex column with one combined logo-and-tabs rail above an independently scrolling content region. Root content uses `20px` gutters and safe-area-aware bottom padding. The rail is at least `58px` high, uses a compact app icon, and lines the three tabs up beside it at their natural width, with labels `24px` apart (`20px` on phones). There is no duplicated app-title row. Tabs disappear while a workout is active and their space becomes the workout title, duration, set count, and actions. The separator stops at the centered content rail rather than cutting across wide canvases.
 
 At `760px` and wider, the header background can span the canvas while its separator stops with the centered `760px` inner rail that aligns the logo and actions; tabs and scrolling content sit in a centered `720px` reading column. At `560px` and narrower, gutters remain `16px`; quick actions, routines, filters, catalogue recovery, detail facts, and history rows stack; set and routine-builder columns tighten without changing information order. Header actions remain visible with reduced inline padding.
 
@@ -224,7 +224,7 @@ The form language is compact and gently rounded without turning navigation into 
 ## Components
 
 ### Unified App Rail
-- **Identity:** The real Workout icon is fetched through the app icon route at 64px source size and displayed compactly. If it cannot load, a bordered accent-tinted “W” fallback appears.
+- **Identity:** The real Workout icon is fetched through the app icon route at 64px source size and displayed compactly. If it cannot load, a borderless neutral “W” tile appears.
 - **Shape:** One square-edged logo-and-tabs rail with safe-area padding; on wide screens its one-pixel separator ends with the centered inner rail.
 - **Root Content:** The icon sits directly beside Workout, History, and Exercises. The visually hidden Workout heading preserves the page name without duplicating it on screen.
 - **Active Content:** The same rail shows the workout name plus tabular duration and completed-set count, followed by Discard and Finish.
@@ -236,9 +236,9 @@ The form language is compact and gently rounded without turning navigation into 
 - **Behavior:** Three tabs—Workout, History, Exercises—disappear while a workout is active.
 
 ### Buttons and Inputs
-- **Buttons:** `44px` minimum height, `10px` radius, and `10px 16px` padding. Primary actions use accent fill; secondary actions retain a visible border and secondary surface; danger appears only in destructive confirmation. Flat interactive styling is reserved for tabs, ledger values, list rows, and the swipe handle rather than standalone actions.
+- **Buttons:** `44px` minimum height, `10px` radius, and `10px 16px` padding. Primary actions use the neutral `--btn-fill`, New workout the inverted `--strong-fill`; secondary actions are outlined; danger appears only in destructive confirmation. Flat interactive styling is reserved for tabs, ledger values, list rows, and the swipe handle rather than standalone actions.
 - **Home Hierarchy:** New workout is the sole full-width primary action. New routine sits with the Routines heading as a compact secondary action. Each saved routine keeps Start primary while Edit is a visible, pencil-labelled secondary button.
-- **States:** Active compresses to `scale(.97)` over `100ms`; disabled is 50% opacity and never transforms. Focus-visible uses a two-pixel accent outline with a two-pixel offset.
+- **States:** Active compresses to `scale(.97)` over `100ms`; disabled is 50% opacity and never transforms. Focus-visible uses a two-pixel accent outline with a two-pixel offset; on tabs it sits four pixels inside, clear of the label.
 - **Inputs:** `44px` minimum height, `8px` radius, one-pixel border, surface background, and `16px` text to avoid mobile zoom. Numeric set inputs shrink to `40px`, center their text, and use tabular numerals.
 
 ### Rolling Seven-Day Analytics Ledger

@@ -30,9 +30,9 @@ export const CSS = `
 
 /* Primary navigation: plain text tabs, the current one underlined in the text colour on the rail's hairline.
    Weight never changes, so switching moves nothing. */
-.wk-tabs { flex:1 1 auto; display:flex; align-items:stretch; gap:24px; min-width:0; height:58px; }
-.wk-tab { position:relative; flex:0 0 auto; padding:0; border:0; background:transparent; color:var(--muted); font-family:var(--font); font-size:14px; font-weight:600; cursor:pointer; transition:color .15s; }
-.wk-tab::after { content:''; position:absolute; z-index:1; left:0; right:0; bottom:0; height:2px; border-radius:2px 2px 0 0; }
+.wk-tabs { flex:1 1 auto; display:flex; align-items:stretch; gap:8px; min-width:0; height:58px; margin-left:-8px; }
+.wk-tab { position:relative; flex:0 0 auto; padding:0 8px; border:0; background:transparent; color:var(--muted); font-family:var(--font); font-size:14px; font-weight:600; cursor:pointer; transition:color .15s; }
+.wk-tab::after { content:''; position:absolute; z-index:1; left:8px; right:8px; bottom:0; height:2px; border-radius:2px 2px 0 0; }
 @media (hover: hover) { .wk-tab:hover { color:var(--text); } }
 .wk-tab.is-active { color:var(--text); }
 .wk-tab.is-active::after { background:var(--text); }
@@ -322,7 +322,7 @@ export const CSS = `
   .wk-header-right .wk-btn:not(.wk-btn-icon) { padding-inline:11px; }
   .wk-top-rail-inner { gap:9px; padding-inline:12px; }
   .wk-top-rail .wk-app-icon { width:31px; height:31px; }
-  .wk-tabs { gap:20px; }
+  .wk-tabs { gap:4px; }
   .wk-history-row { grid-template-columns:minmax(0,1fr) 20px; gap:5px 12px; }
   .wk-history-stats { justify-content:flex-start; }
   .wk-history-row .wk-history-stats { grid-column:1; grid-row:2; flex-wrap:wrap; gap:6px 11px; }
