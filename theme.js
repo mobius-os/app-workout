@@ -28,26 +28,21 @@ export const CSS = `
 .wk-editor-header-copy { min-width:0; text-align:center; }
 /* /mobius-ui:Header */
 
-/* mobius-ui:Segmented v1 — keep in sync; library candidate. Diverge below the marker only. */
-.wk-seg { flex:0 0 auto; display:flex; gap:2px; height:44px; margin:10px 16px 0; background:var(--surface-2, var(--surface)); border:0; border-radius:10px; box-shadow:inset 0 0 0 1px var(--border); }
-.wk-seg-btn { box-sizing:border-box; flex:1; min-height:44px; padding:6px 14px; border:0; border-radius:7px; background:transparent; color:var(--muted); font-family:var(--font); font-size:13px; font-weight:650; cursor:pointer; transition:background .15s, color .15s; }
-@media (hover: hover) { .wk-seg-btn:hover { color:var(--text); } }
-.wk-seg-btn.is-active { background:var(--bg); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.18); }
-/* /mobius-ui:Segmented */
-
-/* Workout divergence: a flat tab rail (no grey track) keeps dark mode from stacking grey pills inside grey surfaces;
-   only the current tab carries a quiet selection fill and bold label. */
-.wk-seg { gap:18px; height:48px; margin:0 16px; align-items:center; background:transparent; border-bottom:1px solid var(--border); border-radius:0; box-shadow:none; }
-.wk-seg-btn { position:relative; min-height:44px; padding:8px 4px; border-radius:10px; }
-.wk-seg-btn.is-active { background:var(--sel-fill, var(--surface-2)); color:var(--text); font-weight:700; box-shadow:none; }
+/* Primary navigation: plain text tabs, the current one underlined in the text colour on the rail's hairline.
+   Weight never changes, so switching moves nothing. */
+.wk-tabs { flex:1 1 auto; display:flex; align-items:stretch; gap:24px; min-width:0; height:58px; }
+.wk-tab { position:relative; flex:0 0 auto; padding:0; border:0; background:transparent; color:var(--muted); font-family:var(--font); font-size:14px; font-weight:600; cursor:pointer; transition:color .15s; }
+.wk-tab::after { content:''; position:absolute; z-index:1; left:0; right:0; bottom:0; height:2px; border-radius:2px 2px 0 0; }
+@media (hover: hover) { .wk-tab:hover { color:var(--text); } }
+.wk-tab.is-active { color:var(--text); }
+.wk-tab.is-active::after { background:var(--text); }
+.wk-tab:focus-visible { outline-offset:-4px; border-radius:8px; }
 
 /* One shared navigation rail keeps the brand and primary destinations in a single hierarchy. */
 .wk-top-rail { flex:0 0 auto; width:100%; background:var(--bg); }
 .wk-top-rail-inner { box-sizing:border-box; display:flex; align-items:center; gap:12px; width:100%; max-width:760px; min-height:58px; margin-inline:auto; padding:0 16px; position:relative; }
 .wk-top-rail-inner::after { content:''; position:absolute; left:16px; right:16px; bottom:0; border-bottom:1px solid var(--border); }
 .wk-top-rail .wk-app-icon { width:34px; height:34px; }
-.wk-top-rail .wk-seg { flex:1 1 auto; min-width:0; height:58px; margin:0; border-bottom:0; }
-.wk-top-rail .wk-seg-btn { min-width:0; min-height:44px; padding-inline:4px; }
 .wk-active-rail-copy { flex:1 1 auto; min-width:0; line-height:1.15; }
 .wk-active-rail-copy h1 { overflow:hidden; margin:0; font-size:16px; font-weight:700; letter-spacing:-.015em; text-overflow:ellipsis; white-space:nowrap; }
 .wk-active-rail-copy span { display:block; overflow:hidden; margin-top:3px; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; text-overflow:ellipsis; white-space:nowrap; }
@@ -327,8 +322,7 @@ export const CSS = `
   .wk-header-right .wk-btn:not(.wk-btn-icon) { padding-inline:11px; }
   .wk-top-rail-inner { gap:9px; padding-inline:12px; }
   .wk-top-rail .wk-app-icon { width:31px; height:31px; }
-  .wk-top-rail .wk-seg { gap:8px; }
-  .wk-top-rail .wk-seg-btn { font-size:12px; }
+  .wk-tabs { gap:20px; }
   .wk-history-row { grid-template-columns:minmax(0,1fr) 20px; gap:5px 12px; }
   .wk-history-stats { justify-content:flex-start; }
   .wk-history-row .wk-history-stats { grid-column:1; grid-row:2; flex-wrap:wrap; gap:6px 11px; }
@@ -342,7 +336,7 @@ export const CSS = `
 }
 
 /* mobius-ui:ReducedMotion v1 — keep in sync; library candidate. Diverge below the marker only. */
-@media (prefers-reduced-motion: reduce) { .wk-btn,.wk-seg-btn,.wk-set-row,.wk-exercise-row,.wk-input,.wk-filter-btn,.wk-previous,.wk-history-row,.wk-swipe-sheet,.wk-sheet-grabber span { transition:none !important; animation:none !important; } .wk-detail-scrim { animation:none !important; } }
+@media (prefers-reduced-motion: reduce) { .wk-btn,.wk-tab,.wk-set-row,.wk-exercise-row,.wk-input,.wk-filter-btn,.wk-previous,.wk-history-row,.wk-swipe-sheet,.wk-sheet-grabber span { transition:none !important; animation:none !important; } .wk-detail-scrim { animation:none !important; } }
 /* /mobius-ui:ReducedMotion */
 
 @keyframes wk-sheet-enter { from { transform:translate3d(0,28px,0); opacity:.72; } to { transform:translate3d(0,var(--wk-sheet-drag),0); opacity:1; } }

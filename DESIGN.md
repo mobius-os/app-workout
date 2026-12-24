@@ -111,10 +111,9 @@ components:
     padding: "11px 12px"
     height: "44px"
   tab-active:
-    backgroundColor: "var(--sel-fill, var(--surface-2))"
+    backgroundColor: "transparent"
     textColor: "{colors.text}"
-    rounded: "{rounded.control}"
-    height: "44px"
+    height: "58px"
   rest-timer:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
@@ -144,7 +143,7 @@ The core journey is deliberately progressive: start a routine, reuse a saved set
 
 **Key Characteristics:**
 - A compact app icon anchors the single root navigation rail and remains present beside an active workout.
-- Three flat tabs mark the current one with a quiet selection fill and a bold label, never an accent underline.
+- Three plain text tabs mark the current one with full text colour and a two-pixel underline in the same colour, never a fill or an accent underline.
 - History leads with a ruled rolling seven-day ledger for workouts, completed sets, volume, and comparison with the preceding seven days.
 - Library and picker rows share one continuously extending 52px still-thumbnail treatment; only the selected adaptive sheet requests and renders a GIF.
 - Read-only detail rises above context in a handle-led sheet: floating on larger screens, bottom-anchored and swipe-dismissible on phones.
@@ -200,7 +199,7 @@ The palette has no app-owned brand hex. Every interactive and structural role in
 
 ## Layout
 
-The root is a full-height flex column with one combined logo-and-tabs rail above an independently scrolling content region. Root content uses `20px` gutters and safe-area-aware bottom padding. The rail is at least `58px` high, uses a compact app icon, and gives the three tabs the remaining width with `18px` between equal items. There is no duplicated app-title row. Tabs disappear while a workout is active and their space becomes the workout title, duration, set count, and actions. The separator stops at the centered content rail rather than cutting across wide canvases.
+The root is a full-height flex column with one combined logo-and-tabs rail above an independently scrolling content region. Root content uses `20px` gutters and safe-area-aware bottom padding. The rail is at least `58px` high, uses a compact app icon, and lines the three tabs up beside it at their natural width, `24px` apart (`20px` on phones). There is no duplicated app-title row. Tabs disappear while a workout is active and their space becomes the workout title, duration, set count, and actions. The separator stops at the centered content rail rather than cutting across wide canvases.
 
 At `760px` and wider, the header background can span the canvas while its separator stops with the centered `760px` inner rail that aligns the logo and actions; tabs and scrolling content sit in a centered `720px` reading column. At `560px` and narrower, gutters remain `16px`; quick actions, routines, filters, catalogue recovery, detail facts, and history rows stack; set and routine-builder columns tighten without changing information order. Header actions remain visible with reduced inline padding.
 
@@ -232,9 +231,9 @@ The form language is compact and gently rounded without turning navigation into 
 - **Secondary Content:** The focused routine editor uses Cancel and Save; read-only sheets rely on the visible dismissal handle, backdrop, Escape, or a downward swipe rather than an X or Back control.
 
 ### Flat Underline Navigation
-- **Shape:** A transparent `48px` rail with a single bottom border, square tab items, and no inset track or shadow.
-- **State:** Muted at rest; hover promotes text; the active tab uses text color plus an inset two-pixel accent underline.
-- **Behavior:** Three equal tabs—Workout, History, Exercises—disappear while a workout is active.
+- **Shape:** Text labels filling the `58px` rail's height above its single bottom border, with no fill, inset track, or shadow.
+- **State:** Muted at rest; hover promotes text; the active tab uses text color plus a two-pixel underline in the same color, sitting on the rail's border. Weight stays constant so switching moves nothing.
+- **Behavior:** Three tabs—Workout, History, Exercises—disappear while a workout is active.
 
 ### Buttons and Inputs
 - **Buttons:** `44px` minimum height, `10px` radius, and `10px 16px` padding. Primary actions use accent fill; secondary actions retain a visible border and secondary surface; danger appears only in destructive confirmation. Flat interactive styling is reserved for tabs, ledger values, list rows, and the swipe handle rather than standalone actions.
@@ -295,7 +294,7 @@ Workout is the sole writer of its versioned record. There is no export dashboard
 
 ### Do:
 - **Do** show the app icon in the root and active-workout header, with the established letter fallback if loading fails.
-- **Do** keep the three root tabs flat and use only the two-pixel accent underline for active state.
+- **Do** keep the three root tabs flat and use only the two-pixel text-colored underline for active state.
 - **Do** keep rolling seven-day metrics ruled, tabular, and deterministic against one explicit time boundary.
 - **Do** extend library and picker results automatically as the user scrolls, while keeping each render batch bounded.
 - **Do** show one progressively cached still frame in library and picker rows, use the target label when official media is missing, then fetch animation only for the selected detail.

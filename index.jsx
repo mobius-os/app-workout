@@ -459,9 +459,9 @@ export default function App({ appId, token }) {
           <WorkoutIcon appId={appId} />
           {!active ? <>
             <h1 className="wk-sr-only">Workout</h1>
-            <nav className="wk-seg" role="tablist" aria-label="Workout sections">
+            <nav className="wk-tabs" role="tablist" aria-label="Workout sections">
               {[['workout', 'Workout'], ['history', 'History'], ['exercises', 'Exercises']].map(([id, label]) => (
-                <button key={id} role="tab" aria-selected={tab === id} className={`wk-seg-btn${tab === id ? ' is-active' : ''}`} onClick={() => setTab(id)}>{label}</button>
+                <button key={id} role="tab" aria-selected={tab === id} className={`wk-tab${tab === id ? ' is-active' : ''}`} onClick={() => setTab(id)}>{label}</button>
               ))}
             </nav>
           </> : <>
