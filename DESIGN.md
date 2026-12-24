@@ -95,21 +95,21 @@ components:
   button-primary:
     backgroundColor: "var(--btn-fill, var(--surface-2))"
     textColor: "{colors.text}"
-    rounded: "{rounded.control}"
-    padding: "10px 16px"
-    height: "44px"
+    rounded: "9px"
+    padding: "0 16px"
+    height: "36px"
   button-secondary:
     backgroundColor: "transparent"
     textColor: "{colors.text}"
-    rounded: "{rounded.control}"
-    padding: "10px 16px"
-    height: "44px"
+    rounded: "9px"
+    padding: "0 16px"
+    height: "36px"
   input:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
     rounded: "{rounded.input}"
-    padding: "11px 12px"
-    height: "44px"
+    padding: "7px 12px"
+    height: "40px"
   tab-active:
     backgroundColor: "transparent"
     textColor: "{colors.text}"
@@ -236,10 +236,10 @@ The form language is compact and gently rounded without turning navigation into 
 - **Behavior:** Three tabs—Workout, History, Exercises—disappear while a workout is active.
 
 ### Buttons and Inputs
-- **Buttons:** `44px` minimum height, `10px` radius, and `10px 16px` padding. Primary actions use the neutral `--btn-fill`, New workout the inverted `--strong-fill`; secondary actions are outlined; danger appears only in destructive confirmation. Flat interactive styling is reserved for tabs, ledger values, list rows, and the swipe handle rather than standalone actions.
-- **Home Hierarchy:** New workout is the sole full-width primary action. New routine sits with the Routines heading as a compact secondary action. Each saved routine keeps Start primary while Edit is a visible, pencil-labelled secondary button.
+- **Buttons:** Möbius's card action size: `36px` tall, `9px` radius, `0 16px` padding, natural width, never full width, with a 44px touch band on coarse pointers. Primary actions, New workout included, use the neutral `--btn-fill` with a faint edge; secondary actions, Add set and Add exercise are outlined; icon-only buttons show at most a 36px box; danger appears only in destructive confirmation. Flat interactive styling is reserved for tabs, ledger values, list rows, and the swipe handle rather than standalone actions.
+- **Home Hierarchy:** New workout is the leading primary action at its natural width. New routine sits with the Routines heading as a compact secondary action. Each saved routine keeps Start primary while Edit is a visible, pencil-labelled secondary button.
 - **States:** Active compresses to `scale(.97)` over `100ms`; disabled is 50% opacity and never transforms. Focus-visible uses a two-pixel accent outline with a two-pixel offset; on tabs it sits four pixels inside, clear of the label.
-- **Inputs:** `44px` minimum height, `8px` radius, one-pixel border, surface background, and `16px` text to avoid mobile zoom. Numeric set inputs shrink to `40px`, center their text, and use tabular numerals.
+- **Inputs:** `40px` minimum height (routine Sets/Reps fields `36px`), `8px` radius, one-pixel border, surface background, and `16px` text to avoid mobile zoom. Numeric set inputs shrink to `40px`, center their text, and use tabular numerals.
 
 ### Rolling Seven-Day Analytics Ledger
 - **Structure:** Three equal ruled cells show workouts, completed sets, and rounded training volume for the latest rolling seven-day window.
@@ -249,7 +249,7 @@ The form language is compact and gently rounded without turning navigation into 
 
 ### Exercise Library, Filters, and Lazy Preview
 - **Shared Rows:** Library and picker results use the same ruled row with a 52px still thumbnail, name, target, equipment, and chevron. The picker’s accessible name announces “Preview”; choosing a row opens detail and never adds immediately.
-- **Filters:** Two equal-width, arrow-free buttons open accessible equipment and muscle sheets. Selected labels replace “All equipment” or “All muscles” without changing layout.
+- **Filters:** Two arrow-free 36px pickers, as wide as their labels, open accessible equipment and muscle sheets. Selected labels replace “All equipment” or “All muscles”.
 - **Continuous Discovery:** Both surfaces begin with 60 results and append another bounded batch as the scroll boundary approaches. Search or filter changes reset the visible window; there is no manual pagination button or fixed picker cap.
 - **Progressive Thumbnails:** An intersection observer requests a thumbnail only near the viewport. The app decodes the first visible GIF frame into a small still, limits concurrent work, deduplicates requests, and stores the result per exercise.
 - **Fallback:** Missing official media uses a neutral target-muscle abbreviation such as `LAT` or `ABS`, and a seven-day negative cache prevents a broken ExerciseDB URL from being retried on every mount. A thumbnail failure never hides the exercise or blocks selection.

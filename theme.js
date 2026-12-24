@@ -30,8 +30,8 @@ export const CSS = `
 
 /* Primary navigation: plain text tabs, the current one underlined in the text colour on the rail's hairline.
    Weight never changes, so switching moves nothing. */
-.wk-tabs { flex:1 1 auto; display:flex; align-items:stretch; gap:8px; min-width:0; height:58px; margin-left:-8px; }
-.wk-tab { position:relative; flex:0 0 auto; padding:0 8px; border:0; background:transparent; color:var(--muted); font-family:var(--font); font-size:14px; font-weight:600; cursor:pointer; transition:color .15s; }
+.wk-tabs { flex:1 1 auto; display:flex; align-items:stretch; gap:6px; min-width:0; height:58px; margin-left:-8px; }
+.wk-tab { position:relative; flex:0 0 auto; padding:0 8px; border:0; background:transparent; color:var(--muted); font-family:var(--font); font-size:14px; font-weight:600; cursor:pointer; transition:color .15s; touch-action:manipulation; user-select:none; }
 .wk-tab::after { content:''; position:absolute; z-index:1; left:8px; right:8px; bottom:0; height:2px; border-radius:2px 2px 0 0; }
 @media (hover: hover) { .wk-tab:hover { color:var(--text); } }
 .wk-tab.is-active { color:var(--text); }
@@ -48,25 +48,24 @@ export const CSS = `
 .wk-active-rail-copy span { display:block; overflow:hidden; margin-top:3px; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; text-overflow:ellipsis; white-space:nowrap; }
 
 /* mobius-ui:Button v1 — keep in sync; library candidate. Diverge below the marker only. */
-.wk-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:10px 16px; border-radius:10px; border:0; background:var(--surface-2, var(--surface)); color:var(--text); font-family:var(--font); font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; transition:background .14s ease, transform .1s ease; }
+/* Möbius's card action size (the question block's Submit): 36px, natural width; a coarse pointer gets a 44px touch band. */
+.wk-btn { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:6px; width:fit-content; min-height:var(--card-action-height, 36px); padding:0 var(--card-action-pad, 16px); border:1px solid var(--btn-edge, color-mix(in srgb,var(--text) 12%,transparent)); border-radius:var(--card-action-radius, 9px); background:var(--btn-fill, var(--surface-2)); color:var(--text); font:600 var(--card-action-font, 14px)/1.2 var(--font); cursor:pointer; white-space:nowrap; transition:background .14s ease, transform .1s ease; }
+@media (any-pointer: coarse) { .wk-btn::after { content:''; position:absolute; inset:-5px 0; } }
 .wk-btn:active { transform:scale(.97); }
 .wk-btn:disabled { opacity:.5; cursor:default; transform:none; }
-.wk-btn-primary { background:var(--btn-fill, var(--surface-2)); color:var(--text); font-weight:700; box-shadow:inset 0 0 0 1px var(--btn-edge, color-mix(in srgb,var(--text) 12%,transparent)); }
-.wk-btn-secondary { background:transparent; font-weight:500; box-shadow:inset 0 0 0 1px var(--border); }
-.wk-btn-danger { background:var(--danger-fill, var(--danger)); color:var(--accent-fg); }
-.wk-btn-icon { width:44px; padding:0; border-radius:8px; background:transparent; color:var(--muted); }
-.wk-btn-block { width:100%; }
-/* The screen's one main create action (New workout) is the inverted strong fill. */
-.wk-btn-strong { background:var(--strong-fill, var(--text)); color:var(--strong-fg, var(--bg)); font-weight:700; }
+.wk-btn-secondary { background:transparent; border-color:var(--border); }
+.wk-btn-danger { background:var(--danger-fill, var(--danger)); border-color:transparent; color:var(--accent-fg); }
+/* Icon-only: a 36px visible box inside a 44px hit area. */
+.wk-btn-icon { width:36px; padding:0; border-color:transparent; background:transparent; color:var(--muted); }
+.wk-btn-icon::after { content:''; position:absolute; inset:-4px; }
 @media (hover: hover) {
   .wk-btn-primary:hover:not(:disabled) { background:var(--btn-fill-hover, color-mix(in srgb,var(--surface-2) 88%,var(--text))); }
   .wk-btn-secondary:hover:not(:disabled),.wk-btn-icon:hover:not(:disabled) { background:var(--hover-wash, color-mix(in srgb,var(--text) 6%,transparent)); }
-  .wk-btn-strong:hover:not(:disabled) { background:color-mix(in srgb,var(--strong-fill, var(--text)) 88%,var(--bg)); }
 }
 /* /mobius-ui:Button */
 
 /* mobius-ui:Input v1 — keep in sync; library candidate. Diverge below the marker only. */
-.wk-input { display:block; width:100%; box-sizing:border-box; min-height:44px; padding:11px 12px; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:8px; font-family:var(--font); font-size:16px; line-height:1.5; transition:border-color .15s ease, box-shadow .15s ease; }
+.wk-input { display:block; width:100%; box-sizing:border-box; min-height:40px; padding:7px 12px; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:8px; font-family:var(--font); font-size:16px; line-height:1.5; transition:border-color .15s ease, box-shadow .15s ease; }
 .wk-input::placeholder { color:var(--muted); }
 .wk-input:focus { border-color:var(--focus-edge, color-mix(in srgb,var(--text) 40%,var(--border))); }
 /* /mobius-ui:Input */
@@ -83,7 +82,6 @@ export const CSS = `
 .wk-sheet-title { margin:0 0 12px; font-size:16px; font-weight:700; letter-spacing:-.01em; }
 .wk-sheet-body { margin:0 0 16px; font-size:14px; line-height:1.5; color:var(--muted); }
 .wk-sheet-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:24px; }
-.wk-sheet-actions .wk-btn { flex:1; }
 /* /mobius-ui:Sheet */
 
 .wk-loading { display:grid; min-height:100%; place-items:center; color:var(--muted); font-size:14px; }
@@ -93,16 +91,13 @@ export const CSS = `
 .wk-section-heading .wk-section-title { margin:0; }
 .wk-section-heading > span,.wk-section-heading-copy > span,.wk-library-summary { color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
 .wk-quick-start { margin-bottom:34px; }
-.wk-new-workout { min-height:50px; }
 .wk-routines-heading { margin-bottom:8px; }
 .wk-section-heading-copy { display:flex; align-items:baseline; gap:8px; min-width:0; }
-.wk-new-routine { min-height:38px; padding:7px 11px; }
 .wk-routine-list { border-top:1px solid var(--border); }
 .wk-routine { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 16px; align-items:center; padding:16px 0; border-bottom:1px solid var(--border); }
 .wk-routine-main { min-width:0; }
-.wk-routine-actions { display:flex; align-items:center; gap:6px; }
+.wk-routine-actions { display:flex; align-items:center; gap:8px; }
 .wk-routine-edit { color:var(--text); }
-.wk-routine-start { min-width:84px; }
 .wk-routine h3,.wk-history-row h3 { margin:0 0 4px; font-size:15px; font-weight:700; letter-spacing:-.01em; }
 .wk-routine p,.wk-history-row p { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin:0; color:var(--muted); font-size:12px; line-height:1.5; }
 
@@ -116,7 +111,8 @@ export const CSS = `
 .wk-exercise-heading { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
 .wk-exercise-heading > button { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:4px; border:0; background:transparent; color:var(--text); text-align:left; cursor:pointer; }
 .wk-exercise-heading .wk-exercise-name { flex:1; }
-.wk-exercise-heading .wk-exercise-menu { flex:0 0 44px; width:44px; height:44px; align-items:center; justify-content:center; padding:0; border-radius:8px; color:var(--muted); }
+.wk-exercise-heading .wk-exercise-menu { position:relative; flex:0 0 36px; width:36px; height:36px; margin:4px; align-items:center; justify-content:center; padding:0; border-radius:8px; color:var(--muted); }
+.wk-exercise-heading .wk-exercise-menu::after { content:''; position:absolute; inset:-4px; }
 @media (hover: hover) { .wk-exercise-heading .wk-exercise-menu:hover { background:var(--surface-2, var(--surface)); color:var(--text); } }
 .wk-exercise-heading strong { color:var(--text); font-size:14px; }
 .wk-exercise-heading span { margin-top:2px; color:var(--muted); font-size:12px; }
@@ -134,7 +130,8 @@ export const CSS = `
 .wk-check:disabled { opacity:.42; cursor:not-allowed; }
 .wk-check.is-complete { background:var(--green-fill, var(--green)); border-color:var(--green-fill, var(--green)); color:var(--accent-fg); }
 .wk-check.is-record::after { content:'PR'; position:absolute; top:-7px; right:-5px; display:grid; place-items:center; min-width:20px; height:14px; padding-inline:3px; border:2px solid var(--bg); border-radius:999px; background:var(--accent); color:var(--accent-fg); font-size:8px; font-weight:800; line-height:1; letter-spacing:.04em; }
-.wk-add-set { display:flex; align-items:center; justify-content:center; gap:5px; width:calc(100% - 12px); min-height:44px; margin:5px 6px 0; border:0; border-radius:8px; background:var(--surface-2, var(--surface)); color:var(--text); font-size:13px; font-weight:600; cursor:pointer; }
+.wk-add-set { position:relative; display:flex; align-items:center; justify-content:center; gap:5px; width:fit-content; min-height:var(--card-action-height, 36px); margin:8px 6px 0; padding:0 var(--card-action-pad, 16px); border:1px solid var(--border); border-radius:var(--card-action-radius, 9px); background:transparent; color:var(--text); font:600 var(--card-action-font, 14px)/1.2 var(--font); cursor:pointer; }
+@media (any-pointer: coarse) { .wk-add-set::after { content:''; position:absolute; inset:-5px 0; } }
 .wk-setup-note { display:block; margin:0 0 22px; }
 .wk-setup-note > span { display:block; margin-bottom:6px; color:var(--muted); font-size:12px; font-weight:600; }
 .wk-setup-note.is-compact { margin:-1px 0 9px; }
@@ -142,8 +139,7 @@ export const CSS = `
 .wk-setup-note.is-compact .wk-input { min-height:40px; height:40px; padding-block:7px; font-size:13px; }
 
 .wk-picker { margin-top:14px; padding:12px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
-.wk-picker-head { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-bottom:8px; }
-.wk-picker-cancel,.wk-sheet-done { min-height:40px; padding-inline:10px; }
+.wk-picker-head { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; margin-bottom:8px; }
 .wk-exercise-list { border-top:1px solid var(--border); }
 .wk-exercise-row { display:grid; grid-template-columns:54px minmax(0,1fr) 24px; align-items:center; gap:12px; width:100%; min-height:72px; padding:8px 2px; border:0; border-bottom:1px solid var(--border); background:transparent; color:var(--text); text-align:left; cursor:pointer; transition:background .14s ease, transform .14s ease; }
 @media (hover: hover) { .wk-exercise-row:hover { background:var(--surface-2, var(--surface)); transform:translateX(3px); } }
@@ -157,10 +153,12 @@ export const CSS = `
 .wk-exercise-copy > span { margin-top:4px; color:var(--muted); font-size:12px; }
 .wk-row-chevron { color:var(--muted); }
 .wk-search { margin-bottom:10px; }
-.wk-filter-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-.wk-filter-btn { display:flex; align-items:center; justify-content:center; gap:7px; min-width:0; min-height:50px; padding:10px 12px; overflow:hidden; border:1px solid transparent; border-radius:10px; background:var(--surface-2, var(--surface)); color:var(--text); font-family:var(--font); font-size:14px; font-weight:650; white-space:nowrap; cursor:pointer; transition:background .14s ease,border-color .14s ease,transform .1s ease; }
+.wk-filter-row { display:flex; flex-wrap:wrap; gap:8px; }
+/* Filter pickers: 36px, as wide as their label, with a 44px touch band on coarse pointers. */
+.wk-filter-btn { position:relative; display:flex; align-items:center; justify-content:center; gap:7px; min-width:0; max-width:100%; min-height:36px; padding:0 12px; border:1px solid transparent; border-radius:9px; background:var(--surface-2, var(--surface)); color:var(--text); font-family:var(--font); font-size:14px; font-weight:650; white-space:nowrap; cursor:pointer; transition:background .14s ease,border-color .14s ease,transform .1s ease; }
 .wk-filter-btn span { min-width:0; overflow:hidden; text-overflow:ellipsis; }
 .wk-filter-btn svg { flex:0 0 auto; }
+@media (any-pointer: coarse) { .wk-filter-btn::after { content:''; position:absolute; inset:-5px 0; } }
 @media (hover: hover) { .wk-filter-btn:hover { border-color:var(--border); } }
 .wk-filter-btn:active { transform:scale(.98); }
 .wk-filter-btn.is-filtered { border-color:transparent; background:var(--sel-fill, var(--surface-2)); color:var(--text); font-weight:750; }
@@ -255,7 +253,7 @@ export const CSS = `
 .wk-builder-name strong,.wk-builder-name span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .wk-builder-name strong { font-size:14px; }
 .wk-builder-name span { margin-top:3px; color:var(--muted); font-size:12px; }
-.wk-builder-item .wk-input { min-height:44px; text-align:center; padding-inline:6px; }
+.wk-builder-item .wk-input { min-height:36px; height:36px; padding-block:4px; border-radius:9px; text-align:center; padding-inline:6px; }
 
 .wk-history { border-top:1px solid var(--border); }
 .wk-analytics { margin:0 0 30px; }
@@ -311,18 +309,13 @@ export const CSS = `
 @media (max-width: 560px) {
   .wk-scroll,.wk-detail-scroll { padding-inline:16px; }
   .wk-routine { grid-template-columns:1fr; }
-  .wk-routine-actions { display:grid; grid-template-columns:auto minmax(0,1fr); width:100%; }
-  .wk-routine-start { width:100%; }
   .wk-set-head,.wk-set-row { grid-template-columns:30px repeat(3,minmax(0,1fr)) 44px; gap:4px; }
-  .wk-catalog-resume { align-items:stretch; flex-direction:column; }
-  .wk-catalog-resume .wk-btn { width:100%; }
+  .wk-catalog-resume { align-items:flex-start; flex-direction:column; }
   .wk-detail-facts { grid-template-columns:1fr; }
   .wk-builder-item { grid-template-columns:minmax(0,1fr) 58px 58px 44px; }
   .wk-header-right { gap:4px; }
-  .wk-header-right .wk-btn:not(.wk-btn-icon) { padding-inline:11px; }
   .wk-top-rail-inner { gap:9px; padding-inline:12px; }
   .wk-top-rail .wk-app-icon { width:31px; height:31px; }
-  .wk-tabs { gap:4px; }
   .wk-history-row { grid-template-columns:minmax(0,1fr) 20px; gap:5px 12px; }
   .wk-history-stats { justify-content:flex-start; }
   .wk-history-row .wk-history-stats { grid-column:1; grid-row:2; flex-wrap:wrap; gap:6px 11px; }
